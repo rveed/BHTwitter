@@ -63,7 +63,9 @@ jobs:
           submodules: recursive
 
       - name: Fix OpenSSL Conflict
-        run: brew unlink openssl@1.1 || true
+        run: |
+          brew unlink openssl@1.1 || true
+          brew unlink openssl@3 || true
 
       - name: Install Dependencies
         run: brew install make dpkg ldid
