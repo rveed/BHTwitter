@@ -62,6 +62,9 @@ jobs:
           ref: ${{ github.event.inputs.commit_id || github.ref }}
           submodules: recursive
 
+      - name: Fix OpenSSL Conflict
+        run: brew unlink openssl@1.1 || true
+
       - name: Install Dependencies
         run: brew install make dpkg ldid
 
